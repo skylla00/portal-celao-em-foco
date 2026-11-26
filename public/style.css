@@ -432,6 +432,7 @@ header h1 span { color: var(--ouro); }
 }
 
 .tag {
+  display: none;
   position: absolute;
   left: 0.75rem;
   top: 0.75rem;
