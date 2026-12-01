@@ -126,6 +126,6 @@ O item "Login" existe no menu, mas fica escondido por CSS. A proteção de verda
 ## 12. Galeria de Artes
 
 - **Quem publica, edita e exclui**: jornalistas autenticados, com a mesma conta usada para publicar matérias.
-- **Como é**: botão "Enviar arte" abre uma janela própria com imagem obrigatória e legenda opcional. O lápis abaixo da lixeira abre a mesma janela preenchida para editar a legenda ou substituir a imagem, sem alterar a data nem a posição na galeria. A imagem mantém sua proporção; o autor e a data aparecem na galeria.
+- **Como é**: botão "Enviar arte" abre uma janela própria com imagem obrigatória e legenda opcional (até 140 caracteres). A legenda aceita links no formato `[texto](https://exemplo.com)`; endereços HTTP/HTTPS válidos aparecem como links clicáveis, abertos em nova aba. O lápis abaixo da lixeira abre a mesma janela preenchida para editar a legenda ou substituir a imagem, sem alterar a data nem a posição na galeria. A imagem mantém sua proporção; o autor e a data aparecem na galeria.
 - **Banco e imagens**: rode o `schema.sql` atualizado no Neon antes de implantar o código. Ele cria a tabela `artes` e importa para ela, sem duplicar em execuções futuras, imagens de postagens antigas na categoria Artes. Novas artes ficam na tabela independente e no Blob.
 - Artes não são mais uma categoria no editor de matérias; as demais abas e o Mural mantêm seus fluxos atuais.

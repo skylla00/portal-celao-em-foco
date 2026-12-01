@@ -455,6 +455,7 @@ header h1 span { color: var(--ouro); }
 .arte-imagem { display: block; width: 100%; height: auto; background: var(--papel); }
 .arte-detalhes { padding: 0.85rem 1rem 1rem; }
 .arte-detalhes p { margin: 0 0 0.35rem; font-weight: 700; overflow-wrap: anywhere; }
+.arte-detalhes p a { color: var(--azul); text-decoration: underline; }
 .arte-detalhes p:empty { display: none; }
 .arte-detalhes small { color: var(--suave); }
 

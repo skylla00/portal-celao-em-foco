@@ -422,13 +422,45 @@
     }
     definirImagem(imagem, arte.imagem, arte.legenda || `Arte publicada por ${arte.autor}`);
     const legenda = campo(no, 'legenda-arte');
-    legenda.textContent = arte.legenda;
+    renderizarLegendaArte(legenda, arte.legenda);
     legenda.hidden = !arte.legenda;
     campo(no, 'autor-arte').textContent = arte.autor;
     const data = campo(no, 'data-arte');
     data.textContent = formatarData(arte.criadoEm);
     data.dateTime = arte.criadoEm;
     return no;
+  }
+
+  function renderizarLegendaArte(elemento, texto) {
+    const links = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let fim = 0;
+    let correspondencia;
+
+    while ((correspondencia = links.exec(texto))) {
+      elemento.append(document.createTextNode(texto.slice(fim, correspondencia.index)));
+      fim = links.lastIndex;
+
+      let destino;
+      try {
+        destino = new URL(correspondencia[2]);
+      } catch {
+        destino = null;
+      }
+
+      if (texto[correspondencia.index - 1] === '!' || !destino || !['http:', 'https:'].includes(destino.protocol)) {
+        elemento.append(document.createTextNode(correspondencia[0]));
+        continue;
+      }
+
+      const link = document.createElement('a');
+      link.href = destino.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer nofollow';
+      link.textContent = correspondencia[1];
+      elemento.append(link);
+    }
+
+    if (fim < texto.length) elemento.append(document.createTextNode(texto.slice(fim)));
   }
 
   function renderizarArtes() {
